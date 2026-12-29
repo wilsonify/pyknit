@@ -15,7 +15,7 @@ echo ""
 rc=0
 targets=()
 for f in sarif/.rc_*; do
-  [ -f "$f" ] || continue
+  [[ -f "$f" ]] || continue
   target="$(basename "$f" .rc_)"
   code="$(cat "$f")"
   case "$code" in
@@ -38,7 +38,7 @@ done
 
 echo ""
 
-if [ "$rc" == "1" ]; then
+if [[ "$rc" == "1" ]]; then
   echo "::error::High/critical vulnerabilities detected that are not covered by grype-ignore.yaml."
   echo ""
   echo "To fix this:"

@@ -32,29 +32,29 @@ cp -a demos/. "$DIST/"
 rm -f "$DIST/favicon.ico"
 
 # 3. Flatten _assets/ into the site root
-if [ -d "$DIST/_assets/pyodide" ]; then
+if [[ -d "$DIST/_assets/pyodide" ]]; then
     cp -a "$DIST/_assets/pyodide/." "$DIST/pyodide/"
 fi
-if [ -d "$DIST/_assets/pyscript" ]; then
+if [[ -d "$DIST/_assets/pyscript" ]]; then
     cp -a "$DIST/_assets/pyscript/." "$DIST/pyscript/"
 fi
 mkdir -p "$DIST/wheels"
-if [ -d "$DIST/_assets/wheels" ]; then
+if [[ -d "$DIST/_assets/wheels" ]]; then
     cp -a "$DIST/_assets/wheels/." "$DIST/wheels/"
 fi
 # Copy runtime assets from build cache (may not exist in all build paths)
-if [ -d build/pyscript ]; then
+if [[ -d build/pyscript ]]; then
     cp -a build/pyscript/. "$DIST/pyscript/" 2>/dev/null || true
 fi
-if [ -d build/pyodide ]; then
+if [[ -d build/pyodide ]]; then
     cp -a build/pyodide/. "$DIST/pyodide/" 2>/dev/null || true
 fi
 # Copy dependency wheels from build cache (may not exist in all build paths)
-if [ -d build/wheels ]; then
+if [[ -d build/wheels ]]; then
     cp -a build/wheels/. "$DIST/wheels/" 2>/dev/null || true
 fi
 # Merge the committed pyknit wheel into wheels/
-if [ -d "$DIST/_wheel" ]; then
+if [[ -d "$DIST/_wheel" ]]; then
     cp -a "$DIST/_wheel/." "$DIST/wheels/" 2>/dev/null || true
 fi
 # Also pull from the build wheel dir
@@ -64,14 +64,14 @@ fi
 
 # Copy static assets from _assets/ to root. The gauge bootstrap is generated
 # here as well as in the clean-build path so local and CI assemblies agree.
-if [ ! -f "$DIST/_assets/gauge-conversion.py" ]; then
+if [[ ! -f "$DIST/_assets/gauge-conversion.py" ]]; then
     printf '%s\n' \
         '"""Gauge conversion demo bootstrap (generated)."""' \
         'from pyknit.pyscript._demos import gauge_conversion_page  # noqa: F401  # auto-bootstraps' \
         > "$DIST/_assets/gauge-conversion.py"
 fi
 for f in common.css sock.jpg sweater.jpg gauge-conversion.py; do
-    if [ -f "$DIST/_assets/$f" ]; then
+    if [[ -f "$DIST/_assets/$f" ]]; then
         cp "$DIST/_assets/$f" "$DIST/$f"
     fi
 done
@@ -128,7 +128,7 @@ for pattern in "${required_files[@]}"; do
         exit 1
     fi
     while IFS= read -r file; do
-        if [ ! -s "$file" ]; then
+        if [[ ! -s "$file" ]]; then
             echo "ERROR: empty published asset: $file" >&2
             exit 1
         fi

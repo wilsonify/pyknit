@@ -3,7 +3,7 @@ document.addEventListener("click", function(e) {
     if (!btn) return;
     var data = {project_type: btn.dataset.type};
     if (btn.dataset.stitches) {
-        data.stitch_count = parseInt(btn.dataset.stitches);
+        data.stitch_count = Number.parseInt(btn.dataset.stitches, 10);
     }
     sessionStorage.setItem("estimator_prefill", JSON.stringify(data));
     window.location.href = "/yarn-estimator/demo.html";

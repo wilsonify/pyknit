@@ -2,5 +2,5 @@
 set -euo pipefail
 
 # Verify built Python package with twine
-pip install twine
+pip install --only-binary :all: twine
 twine check dist/*.whl

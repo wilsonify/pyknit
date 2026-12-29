@@ -21,7 +21,7 @@ for f in $JS_FILES; do
   fi
 done
 
-if [ "$FAIL" -ne 0 ]; then
+if [[ "$FAIL" -ne 0 ]]; then
   echo "JS lint FAILED" >&2
   exit 1
 fi

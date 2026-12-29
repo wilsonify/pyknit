@@ -147,7 +147,7 @@
     function setReveal(h, animate) {
       var rect = $('revealRect');
       if (!rect) return;
-      var curH = parseFloat(rect.getAttribute('height')) || 0;
+      var curH = Number.parseFloat(rect.getAttribute('height')) || 0;
       var targetY = topDown ? 0 : (340 - h);
       if (animRaf) { cancelAnimationFrame(animRaf); animRaf = null; }
       if (!animate || Math.abs(curH - h) < 0.5) {
@@ -696,9 +696,9 @@
         for (var k = 0; k < done; k++) {
           var f = (k + 1) / Math.max(totalInc, 1);
           var y = T + (U - T) * f;
-          html += '<circle cx="' + (108 + (parseFloat(sx) - 108) * f).toFixed(1) +
+          html += '<circle cx="' + (108 + (Number.parseFloat(sx) - 108) * f).toFixed(1) +
                   '" cy="' + y.toFixed(1) + '" r="1.9" fill="rgba(90,42,117,0.55)"/>';
-          html += '<circle cx="' + (212 + (parseFloat(ex) - 212) * f).toFixed(1) +
+          html += '<circle cx="' + (212 + (Number.parseFloat(ex) - 212) * f).toFixed(1) +
                   '" cy="' + y.toFixed(1) + '" r="1.9" fill="rgba(90,42,117,0.55)"/>';
         }
         dots.innerHTML = html;
@@ -708,9 +708,9 @@
     function setRaglanReveal(r, animate) {
       var t = $('rtTorso'), l = $('rtSleeveL'), rr = $('rtSleeveR');
       if (!t || !l || !rr) return;
-      var cT = parseFloat(t.getAttribute('height')) || 0;
-      var cL = parseFloat(l.getAttribute('height')) || 0;
-      var cR = parseFloat(rr.getAttribute('height')) || 0;
+      var cT = Number.parseFloat(t.getAttribute('height')) || 0;
+      var cL = Number.parseFloat(l.getAttribute('height')) || 0;
+      var cR = Number.parseFloat(rr.getAttribute('height')) || 0;
       var cF = raglan.curFlare != null ? raglan.curFlare : 0;
       if (animRaf) { cancelAnimationFrame(animRaf); animRaf = null; }
       if (raglan.timer) { clearTimeout(raglan.timer); raglan.timer = null; }
@@ -1028,7 +1028,7 @@
     function setHatReveal(r, animate) {
       var rect = $('hatRevealRect');
       if (!rect) return;
-      var curH = parseFloat(rect.getAttribute('height')) || 0;
+      var curH = Number.parseFloat(rect.getAttribute('height')) || 0;
       if (animRaf) { cancelAnimationFrame(animRaf); animRaf = null; }
       if (hat.timer) { clearTimeout(hat.timer); hat.timer = null; }
       function apply(v) {
@@ -1055,8 +1055,8 @@
       var el = $('sockRevealPath');
       if (!el || !sock.totalLen) return;
       var dash = sock.totalLen - len;
-      var cur = parseFloat(el.getAttribute('stroke-dashoffset'));
-      if (!isFinite(cur)) cur = sock.totalLen;
+      var cur = Number.parseFloat(el.getAttribute('stroke-dashoffset'));
+      if (!Number.isFinite(cur)) cur = sock.totalLen;
       if (animRaf) { cancelAnimationFrame(animRaf); animRaf = null; }
       if (!animate || Math.abs(cur - dash) < 0.5) {
         el.setAttribute('stroke-dashoffset', String(dash));
