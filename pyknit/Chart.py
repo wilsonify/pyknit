@@ -526,7 +526,9 @@ def parse_row(row: str, legend: Dict[str, Stitch] = stitch_legend) -> List[Stitc
             raise ValueError(f"Unknown stitch code {section!r} (token {position + 1} of row {row!r})")
         stitch_array.extend([legend[stitch]] * number)
         if len(stitch_array) > MAX_ROW_STITCHES:
-            raise ValueError(f"Row expands to more than {MAX_ROW_STITCHES} stitches; " "check repetition counts")
+            raise ValueError(
+                f"Row expands to more than {MAX_ROW_STITCHES} stitches; check repetition counts"
+            )
 
     return stitch_array
 
@@ -560,7 +562,7 @@ def _match_stitch_pattern(section: str, position: int = 0) -> Tuple[str, int]:
                 )
             if number > MAX_STITCH_REPEAT:
                 raise ValueError(
-                    f"Repetition count {number} in token {section!r} exceeds " f"the limit of {MAX_STITCH_REPEAT}"
+                    f"Repetition count {number} in token {section!r} exceeds the limit of {MAX_STITCH_REPEAT}"
                 )
             return (stitch, number)
 

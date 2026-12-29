@@ -78,7 +78,7 @@ class TestChartParsing:
             parse_row("k0")
 
     def test_excessive_repetition_rejected(self):
-        with pytest.raises(ValueError, match="[Ll]imit|more than"):
+        with pytest.raises(ValueError, match=r"exceeds the limit of 10000"):
             parse_row("k10001")
 
     def test_parse_chart_allows_blank_lines(self):
